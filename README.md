@@ -8,7 +8,7 @@ The goal is a boat that takes friends and family to the Bahamas for weeks: comfo
 
 The way there is a cheap, repeatable loop from simulation to real water. Design a hull on a laptop, predict how it behaves, test a small model, and measure how far off the prediction was. Physical testing is the slow, expensive step in boat design. A loop anyone can run changes that.
 
-Everything here is built in public, with coding agents, and every prediction is posted before the test.
+Everything here is built in public, with coding agents, and every prediction is posted before the test. Progress is in [LOG.md](LOG.md).
 
 ## Experiment 1: can simulation rank two hulls correctly?
 
