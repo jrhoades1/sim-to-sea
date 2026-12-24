@@ -137,6 +137,29 @@ To repeat this, change the cell counts in `system/blockMeshDict`. The five block
 
 The finer run started from the first run's settled water to save time. Its numbers are averages over steps 907 to 1306, with a drift of 0.2%. Even so it took over an hour on 4 cores. The other two are averages over steps 1001 to 2000.
 
+## Does letting the hull sink and tilt help?
+
+**Written before the run, 2026-12-24.**
+
+A moving hull sits a little lower, because the water speeding past it pushes up less than still water does. The first run already shows how hard the water pushes on a hull that is held still, so the movement can be estimated from it:
+
+- **Up force missing:** 46 N on the half hull, out of 869 N. That should let it sink about **9 mm**.
+- **Tilting force:** very small. It should tilt about **0.03 degrees**, bow down.
+
+Sitting 9 mm lower means about 3% more wetted area and 5% more hull in the water. So the expectation is:
+
+| | Expected |
+| --- | --- |
+| Sinkage | about 9 mm (7 to 12) |
+| Tilt | under 0.1 degrees |
+| Drag, compared with held still | up about 6% (3% to 9%) |
+| Total Ct (x 10^-3) | about 4.6 |
+| Against the tank | still about 11% low |
+
+In other words, movement should explain about a third of the gap, not all of it.
+
+**Method.** Simulate the hull held at a guessed height and angle, measure the leftover force and tilt, move the hull to cancel them, rebuild the mesh and run again. Stop when the next move would be under half a millimetre. At a steady speed this should end in the same place as a hull that is free to move, and it is much cheaper to run.
+
 ## What each file does
 
 | File | What it controls |

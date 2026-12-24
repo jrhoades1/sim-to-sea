@@ -7,7 +7,8 @@ set -e
 
 # The hull shape, from the formula
 mkdir -p constant/geometry
-runApplication python3 tools/make_hull.py constant/geometry/hull.stl
+# Anything typed after ./Allmesh is passed on, such as --sink 0.009
+runApplication python3 tools/make_hull.py constant/geometry/hull.stl "$@"
 
 # Find its sharp edges
 runApplication surfaceFeatures

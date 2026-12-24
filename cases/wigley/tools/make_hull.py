@@ -55,6 +55,20 @@ def triangles(L, B, T, freeboard, nx, nz):
     return tris
 
 
+def move(tris, sink, trim):
+    """Lower the hull by sink metres and tilt it bow-down by trim degrees.
+
+    The tilt is about the middle of the hull at the still waterline.
+    """
+    c, s = math.cos(math.radians(trim)), math.sin(math.radians(trim))
+
+    def shift(p):
+        x, y, z = p
+        return (c * x + s * z, y, -s * x + c * z - sink)
+
+    return [tuple(shift(p) for p in t) for t in tris]
+
+
 def wetted_area(L, B, T, n=400):
     """Area of the hull below z = 0, both sides (midpoint rule)."""
     total = 0.0
@@ -93,6 +107,8 @@ if __name__ == "__main__":
     p.add_argument("--beam", type=float, help="default length/10")
     p.add_argument("--draft", type=float, help="default length/16")
     p.add_argument("--freeboard", type=float, help="height above water, default = draft")
+    p.add_argument("--sink", type=float, default=0.0, help="metres lower than at rest")
+    p.add_argument("--trim", type=float, default=0.0, help="degrees, positive is bow-down")
     p.add_argument("--nx", type=int, default=200)
     p.add_argument("--nz", type=int, default=40)
     a = p.parse_args()
@@ -101,6 +117,9 @@ if __name__ == "__main__":
     T = a.draft or L / 16
     F = a.freeboard or T
     tris = triangles(L, B, T, F, a.nx, a.nz)
+    if a.sink or a.trim:
+        tris = move(tris, a.sink, a.trim)
+        print(f"moved: {a.sink * 1000:g} mm lower, {a.trim:g} degrees bow-down")
     write_stl(a.output, tris)
     print(f"L={L:g} m  B={B:g} m  T={T:g} m  freeboard={F:g} m  triangles={len(tris)}")
     print(f"wetted area, both sides, at rest: {wetted_area(L, B, T):.4f} m^2")
