@@ -14,7 +14,7 @@ stopAt          endTime;
 
 // The time stepping is "local" (see fvSchemes), so these are iterations, not
 // seconds. The run marches towards the steady answer.
-endTime         2000;
+endTime         1000;
 deltaT          1;
 
 writeControl    timeStep;
