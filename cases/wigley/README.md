@@ -22,7 +22,7 @@ This is scorecard row 0. It is a check against a known result, not a prediction.
 
 ### Known differences from the real test
 
-- **The tank model could move.** It was free to sink and tilt, which usually adds some drag. This first simulation holds it still.
+- **The tank model could move.** It was free to sink and tilt, which usually adds some drag. The files here hold it still by default. See [the test below](#does-letting-the-hull-sink-and-tilt-help) for what moving does.
 - **Water temperature is a guess.** 15 C is assumed. The 1983 report seems to give 10.6 C for this tank in one of its tests, but the scan is hard to read. Colder water would add about 2% to friction.
 - **The tank number is second-hand.** It comes from a 2026 paper that reprints the 1983 data. The scan of the original is too garbled to check it against. See [reference/tank_data.csv](reference/tank_data.csv).
 
@@ -124,7 +124,7 @@ The obvious suspect was the coarse mesh, so the same case was run on three meshe
 
 What is left to explain the gap:
 
-- **The hull is held still.** The tank model could sink and tilt, which usually adds drag. A different method that also held this hull still got 1.66 to 1.80 for the wave part at this speed (the Peri paper below), close to the pressure part here. That points to movement as a cause of the pressure gap. Letting the hull move is the next thing to try.
+- **The hull is held still.** The tank model could sink and tilt, which usually adds drag. A different method that also held this hull still got 1.66 to 1.80 for the wave part at this speed (the Peri paper below), close to the pressure part here. That points to movement as a cause of the pressure gap. Letting the hull move is tested below.
 - **How friction at the hull surface is modelled.** Friction is still 14% below the formula on the finest mesh. The thin layers next to the hull were not refined in this test. Going from 3 to 5 layers earlier raised friction by 3%, and changing the turbulence of the incoming water made no difference.
 
 To repeat this, change the cell counts in `system/blockMeshDict`. The five blocks, in order, use:
@@ -160,11 +160,52 @@ In other words, movement should explain about a third of the gap, not all of it.
 
 **Method.** Simulate the hull held at a guessed height and angle, measure the leftover force and tilt, move the hull to cancel them, rebuild the mesh and run again. Stop when the next move would be under half a millimetre. At a steady speed this should end in the same place as a hull that is free to move, and it is much cheaper to run.
 
+### What happened
+
+**The hull did what was expected, and it closed about a quarter of the gap.** Letting it settle raised the drag by 5%, which leaves it 12% below the tank.
+
+| | Expected | Result |
+| --- | --- | --- |
+| Sinkage | about 9 mm (7 to 12) | 9 mm |
+| Tilt | under 0.1 degrees | 0.04 degrees, bow down |
+| Drag, compared with held still | up about 6% (3% to 9%) | up 4.9% |
+| Total Ct (x 10^-3) | about 4.6 | 4.58 |
+| Against the tank | still about 11% low | 12% low |
+
+| Hull | Friction | Pressure | Total Ct | Against tank |
+| --- | --- | --- | --- | --- |
+| Held still (first run) | 2.62 | 1.75 | 4.37 | -16% |
+| Settled | 2.72 | 1.86 | 4.58 | -12% |
+| Tank | 3.20 by formula | 2.02, total minus formula | 5.22 | |
+
+It took one run. The hull was placed 8.86 mm lower and 0.029 degrees bow-down, and the leftover force would have moved it only another 0.4 mm, inside the half-millimetre limit set above. Both rows use the 300,000-cell mesh, averaged over steps 1001 to 2000.
+
+About three quarters of what is left is in the friction part, so how friction at the hull surface is modelled is the next thing to check. The tank's own split between friction and pressure comes from a formula, not a measurement, so that share is approximate.
+
+To repeat it, starting clean:
+
+```sh
+./Allclean
+```
+```sh
+./Allmesh --sink 0.00886 --trim 0.0294
+```
+```sh
+./Allrun
+```
+```sh
+python3 tools/balance.py --sink 0.00886 --trim 0.0294
+```
+
+The last command shows the leftover force and where the hull would move next.
+
 ## What each file does
 
 | File | What it controls |
 | --- | --- |
-| `tools/make_hull.py` | The hull shape, from the formula. Can make other sizes. |
+| `tools/make_hull.py` | The hull shape, from the formula. Can make other sizes, and lower or tilt the hull. |
+| `tools/compare.py` | Drag from the run, next to the tank value |
+| `tools/balance.py` | How far the hull would sink and tilt if let go |
 | `system/blockMeshDict` | The box of water and air around the hull |
 | `system/refineMeshDict` | Smaller cells near the hull |
 | `system/snappyHexMeshDict` | Carving the hull out of the box, and the thin cells along its surface |
