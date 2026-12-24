@@ -1,0 +1,28 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1    # Run from this directory
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+# Stop at the first step that fails, instead of carrying on without a hull
+set -e
+
+# The hull shape, from the formula
+mkdir -p constant/geometry
+# Anything typed after ./Allmesh is passed on, such as --sink 0.009
+runApplication python3 tools/make_hull.py constant/geometry/hull.stl "$@"
+
+# Find its sharp edges
+runApplication surfaceFeatures
+
+# Make the box of water and air, and split it into one piece per core
+runApplication blockMesh
+runApplication decomposePar -noFields
+
+# Shrink the cells near the hull, then carve the hull out
+runParallel refineMesh
+runParallel snappyHexMesh
+
+# Put the cells in an order the solver can work through faster
+runParallel renumberMesh -noFields
+
+# Check the mesh is usable
+runParallel checkMesh

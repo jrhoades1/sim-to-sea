@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+// Same incoming turbulence as the Wigley hull.
+dimensions      [turbulentKineticEnergy];
+internalField   uniform 0.0002;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    inlet   { type fixedValue; value $internalField; }
+    outlet  { type zeroGradient; }
+    plate   { type kqRWallFunction; value $internalField; }
+}

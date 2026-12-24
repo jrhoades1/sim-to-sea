@@ -1,0 +1,14 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties.water;
+}
+
+// Fresh water at 15 C. An assumption, see README.md.
+viscosityModel  constant;
+
+nu              1.14e-06;     // viscosity, m^2/s
+
+rho             999.1;        // density, kg/m^3

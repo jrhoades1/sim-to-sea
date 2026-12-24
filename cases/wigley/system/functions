@@ -1,0 +1,27 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+
+// Adds up the force of the water on the hull at every iteration.
+forces
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (hull);
+    log             off;
+    writeControl    timeStep;
+    writeInterval   1;
+    CofR            (0 0 0);        // point that turning forces are measured about
+}
+
+// How well the first cell suits the wall function. Roughly 30 to 300 is good.
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+}

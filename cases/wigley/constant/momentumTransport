@@ -1,0 +1,20 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      momentumTransport;
+}
+
+// RAS = model the average effect of turbulence, not every eddy.
+// kOmegaSST is the usual choice for flow around hulls. It treats the flow as
+// turbulent from the bow, which fits a tank model fitted with turbulence studs.
+simulationType  RAS;
+
+RAS
+{
+    model           kOmegaSST;
+
+    turbulence      on;
+
+}
