@@ -1,0 +1,10 @@
+FoamFile
+{
+    format      ascii;
+    class       uniformDimensionedVectorField;
+    location    "constant";
+    object      g;
+}
+
+dimensions      [acceleration];
+value           (0 0 -9.81);

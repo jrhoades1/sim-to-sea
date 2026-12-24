@@ -1,0 +1,6 @@
+# Made by the scripts, so not kept in the repo
+/[1-9]*/
+/constant/polyMesh/
+/constant/fvMesh/
+/constant/geometry/hull.*
+/constant/extendedFeatureEdgeMesh/

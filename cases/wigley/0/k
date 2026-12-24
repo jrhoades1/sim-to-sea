@@ -1,0 +1,42 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+// Turbulent energy of the incoming water: gusts of about 0.6% of the hull speed.
+dimensions      [turbulentKineticEnergy];
+
+internalField   uniform 0.0002;
+
+boundaryField
+{
+    //- Set patchGroups for constraint patches
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedValue;
+        value           $internalField;
+    }
+
+    outlet
+    {
+       type            inletOutlet;
+       inletValue      $internalField;
+    }
+
+    atmosphere
+    {
+        type            inletOutlet;
+        inletValue      $internalField;
+    }
+
+    hull
+    {
+        type            kqRWallFunction;
+        value           $internalField;
+    }
+}

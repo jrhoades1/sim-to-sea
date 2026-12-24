@@ -1,0 +1,11 @@
+FoamFile
+{
+    format      ascii;
+    class       uniformDimensionedScalarField;
+    location    "constant";
+    object      hRef;
+}
+
+// Height of the still water surface.
+dimensions      [length];
+value           0;

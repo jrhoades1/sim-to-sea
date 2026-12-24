@@ -1,0 +1,122 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+
+// The starting box of water and air, in metres. The hull is 4 m long, centred at
+// x = 0. Only one side is simulated, because the other is a mirror image.
+// 9 m half-width and 8 m depth match the 18 m x 8 m tank used for the 4 m model.
+
+vertices
+(
+    (-16 -9 -8)
+    (8 -9 -8)
+    (8 0 -8)
+    (-16 0 -8)
+
+    (-16 -9 -0.6)
+    (8 -9 -0.6)
+    (8 0 -0.6)
+    (-16 0 -0.6)
+
+    (-16 -9 -0.0875)
+    (8 -9 -0.0875)
+    (8 0 -0.0875)
+    (-16 0 -0.0875)
+
+    (-16 -9 0.1125)
+    (8 -9 0.1125)
+    (8 0 0.1125)
+    (-16 0 0.1125)
+
+    (-16 -9 0.4)
+    (8 -9 0.4)
+    (8 0 0.4)
+    (-16 0 0.4)
+
+    (-16 -9 2.5)
+    (8 -9 2.5)
+    (8 0 2.5)
+    (-16 0 2.5)
+);
+
+// Each block is split into (24 long, 9 wide, N tall) cells.
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (24 9 20) simpleGrading (1 1 0.05)   // deep water, cells grow with depth
+    hex (4 5 6 7 8 9 10 11) (24 9 20) simpleGrading (1 1 1)   // beside and under the hull, about 26 mm tall
+    hex (8 9 10 11 12 13 14 15) (24 9 16) simpleGrading (1 1 1)   // around the water surface, 12.5 mm tall
+    hex (12 13 14 15 16 17 18 19) (24 9 10) simpleGrading (1 1 1)   // just above the waves
+    hex (16 17 18 19 20 21 22 23) (24 9 10) simpleGrading (1 1 8)   // air, cells grow with height
+);
+
+boundary
+(
+    atmosphere
+    {
+        type patch;
+        faces
+        (
+            (20 21 22 23)
+        );
+    }
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+            (5 6 10 9)
+            (9 10 14 13)
+            (13 14 18 17)
+            (17 18 22 21)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+            (3 0 4 7)
+            (7 4 8 11)
+            (11 8 12 15)
+            (15 12 16 19)
+            (19 16 20 23)
+        );
+    }
+    bottom
+    {
+        type symmetryPlane;
+        faces
+        (
+            (0 3 2 1)
+        );
+    }
+    side
+    {
+        type symmetryPlane;
+        faces
+        (
+            (0 1 5 4)
+            (4 5 9 8)
+            (8 9 13 12)
+            (12 13 17 16)
+            (16 17 21 20)
+        );
+    }
+    midPlane
+    {
+        type symmetryPlane;
+        faces
+        (
+            (2 3 7 6)
+            (6 7 11 10)
+            (10 11 15 14)
+            (14 15 19 18)
+            (18 19 23 22)
+        );
+    }
+);

@@ -1,0 +1,19 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1    # Run from this directory
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+# Stop at the first step that fails
+set -e
+
+[ -f log.checkMesh ] || ./Allmesh
+
+# Copy the starting conditions to each piece
+runApplication -a decomposePar -fields -copyZero
+
+# Solve
+runParallel foamRun
+
+# Join the pieces back together, so ParaView can open the result
+runApplication reconstructPar -latestTime
+
+python3 tools/compare.py

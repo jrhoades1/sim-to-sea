@@ -1,0 +1,13 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      decomposeParDict;
+}
+
+// How many pieces to split the mesh into, one per processor core.
+// Run "nproc" to see what you have, and use no more than your physical cores.
+numberOfSubdomains 4;
+
+method          scotch;     // picks the split automatically

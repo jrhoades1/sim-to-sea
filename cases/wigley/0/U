@@ -1,0 +1,46 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+// Velocity. We hold the hull still and move the water past it, like a treadmill.
+// 1.979 m/s is Froude number 0.316 for a 4 m hull: U = 0.316 * sqrt(9.81 * 4).
+UMean 1.979;
+
+dimensions      [velocity];
+
+internalField   uniform (#neg $UMean 0 0);   // flow goes from bow (+x) to stern (-x)
+
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"   // symmetry planes look after themselves
+
+    inlet                       // water and air enter at a fixed speed
+    {
+        type            fixedValue;
+        value           $internalField;
+    }
+
+    outlet                      // leave freely, but keep the average speed at UMean
+    {
+        type            outletPhaseMeanVelocity;
+        alpha           alpha.water;
+        UnMean          $UMean;
+        value           $internalField;
+    }
+
+    atmosphere                  // open top: air can come and go
+    {
+        type            pressureInletOutletVelocity;
+        tangentialVelocity $internalField;
+    }
+
+    hull                        // no slip: water touching the hull stops
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+}
