@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+
+// Same incoming turbulence as the Wigley hull.
+dimensions      [turbulentOmega];
+internalField   uniform 2;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    inlet   { type fixedValue; value $internalField; }
+    outlet  { type zeroGradient; }
+    plate   { type omegaWallFunction; value $internalField; }
+}

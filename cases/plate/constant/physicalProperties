@@ -1,0 +1,11 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties;
+}
+
+// Fresh water at 15 C, same as the Wigley case.
+viscosityModel  constant;
+nu              1.14e-06;
