@@ -1,0 +1,14 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      physicalProperties.water;
+}
+
+// Fresh water at 25 C, a guess at the pool. Same numbers as hulls/estimate.py.
+viscosityModel  constant;
+
+nu              8.93e-07;     // viscosity, m^2/s
+
+rho             997;        // density, kg/m^3

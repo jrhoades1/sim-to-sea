@@ -1,0 +1,73 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alpha.water;
+}
+
+// How much of each cell is water: 1 = all water, 0 = all air.
+// Everything below z = 0 starts as water.
+dimensions      [];
+
+internalField
+{
+    type        zonal;
+
+    defaultValue    0;
+
+    zones
+    {
+        water
+        {
+            type            box;
+            box             (-999 -999 -999) (999 999 0);
+            value           1;
+        }
+    }
+}
+
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            functionalFixedValue;
+
+        value
+        {
+            $internalField;
+
+            zones
+            {
+                water
+                {
+                    zone
+                    {
+                        type        patch;
+                        patch       inlet;
+                    }
+                }
+            }
+        }
+    }
+
+    outlet
+    {
+        type            variableHeightFlowRate;
+        lowerBound      0;
+        upperBound      1;
+    }
+
+    atmosphere
+    {
+        type            inletOutlet;
+        inletValue      uniform 0;
+    }
+
+    hull
+    {
+        type            zeroGradient;
+    }
+}

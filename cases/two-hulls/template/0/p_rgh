@@ -1,0 +1,42 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+
+// Pressure with the weight of still water taken out.
+// What is left is what the motion causes.
+dimensions      [pressure];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    //- Set patchGroups for constraint patches
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedFluxPressure;
+        value           $internalField;
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    atmosphere
+    {
+        type            prghTotalPressure;
+        p0              uniform 0;
+    }
+
+    hull
+    {
+        type            fixedFluxPressure;
+        value           $internalField;
+    }
+}
