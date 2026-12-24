@@ -180,7 +180,7 @@ In other words, movement should explain about a third of the gap, not all of it.
 
 It took one run. The hull was placed 8.86 mm lower and 0.029 degrees bow-down, and the leftover force would have moved it only another 0.4 mm, inside the half-millimetre limit set above. Both rows use the 300,000-cell mesh, averaged over steps 1001 to 2000.
 
-About three quarters of what is left is in the friction part, so how friction at the hull surface is modelled is the next thing to check. The tank's own split between friction and pressure comes from a formula, not a measurement, so that share is approximate.
+About three quarters of what is left is in the friction part, so how friction at the hull surface is modelled was checked next, below. The tank's own split between friction and pressure comes from a formula, not a measurement, so that share is approximate.
 
 To repeat it, starting clean:
 
@@ -198,6 +198,28 @@ python3 tools/balance.py --sink 0.00886 --trim 0.0294
 ```
 
 The last command shows the leftover force and where the hull would move next.
+
+## Is it the friction?
+
+Partly. The same friction method was tried on a [flat plate](../plate/README.md), where the answer is well known, and it reads about 10% low there too. Finer cells next to the surface did not fix it, so the hull case was left as it is.
+
+## Where this stands, 2026-12-24
+
+**The best simulation of this hull is 12% below the tank** (Ct 4.58 against 5.22, x 10^-3).
+
+Known:
+
+- The run settles, and the wave pattern looks right.
+- Going from 300,000 to 1 million cells does not change the total, though friction and pressure each still shift by 5% to 7%.
+- Letting the hull settle in the water adds 5% to the drag.
+- The friction method reads about 10% low on a flat plate. If the hull has the same shortfall, that is roughly half of the remaining gap.
+
+Not known:
+
+- **What causes the other half,** about 6% of the tank's drag.
+- **How exact the tank number is.** It comes from a reprint, the water temperature is assumed, and the drag of the studs glued to the tank model to stir up the flow may be included in it.
+- **Whether the error is the same for two similar hulls.** If it is, it mostly cancels when they are compared, which is what Experiment 1 needs. That has not been tested.
+- **How well this works on a small printed hull.** At around 50 cm the water may flow smoothly over part of the hull. This setup assumes it is turbulent all the way.
 
 ## What each file does
 

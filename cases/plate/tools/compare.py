@@ -18,7 +18,8 @@ for kind in ("hull", "smooth", "fine"):
     if not files:
         continue
     rows = [line for line in open(files[0]) if not line.startswith("#")]
-    n = [float(v) for v in re.findall(r"[-+0-9.eE]+", rows[-1])]
-    cf = n[4] / (0.5 * RHO * U ** 2 * L * WIDTH)
+    n = [[float(v) for v in re.findall(r"[-+0-9.eE]+", r)] for r in rows[-50:]]
+    drag = sum(r[4] for r in n) / len(n)      # average of the last 500 iterations
+    cf = drag / (0.5 * RHO * U ** 2 * L * WIDTH)
     print(f"{kind:7s} friction {cf * 1e3:.3f}  against ITTC {(cf / ittc - 1) * 100:+.1f} %,"
-          f" Schoenherr {(cf / schoenherr - 1) * 100:+.1f} %  ({n[0]:g} iterations)")
+          f" Schoenherr {(cf / schoenherr - 1) * 100:+.1f} %  ({n[-1][0]:g} iterations)")

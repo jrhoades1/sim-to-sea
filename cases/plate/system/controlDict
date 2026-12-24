@@ -10,7 +10,7 @@ solver          incompressibleFluid;   // water only: no surface, no waves
 startFrom       startTime;
 startTime       0;
 stopAt          endTime;
-endTime         5000;                  // iterations, stops sooner once settled
+endTime         1500;                  // iterations
 deltaT          1;
 writeControl    timeStep;
-writeInterval   5000;
+writeInterval   1500;

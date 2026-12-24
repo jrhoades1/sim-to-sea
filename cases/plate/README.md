@@ -31,9 +31,25 @@ The reason: water slowed by friction is only a few centimetres thick, and past t
 
 Either way, that is the last run in this check.
 
+## What happened
+
+**The friction method reads about 10% low even on a flat plate,** and changing the cells next to the surface did not fix it.
+
+| Run | Friction (x 10^-3) | Against ITTC | Against Schoenherr | As expected? |
+| --- | --- | --- | --- | --- |
+| hull | 2.87 | -10.4% | -8.0% | Yes |
+| smooth | 2.86 | -10.7% | -8.3% | No, expected within 5% |
+| fine | 2.93 | -8.4% | -5.9% | No, expected within 5% |
+
+The explanation above was wrong. The jump in cell size past the thin layers is not the cause, because removing it changed nothing. Even the "fine" run, which resolves the water right down to the surface, is 8% low. That points to the turbulence model itself (kOmegaSST) giving less friction than these formulas at this size and speed.
+
+By the rule set beforehand, the hull case was not changed or run again.
+
+**What it means for the hull.** If the hull has the same shortfall as the plate, that is 0.25 to 0.33 of the 0.64 still missing from its Ct, or roughly half of the remaining gap. This was measured on a plate and not on the hull, so it is an estimate.
+
 ## Run it
 
-It needs OpenFOAM 14 loaded, as in the Wigley guide. It uses one core.
+It needs OpenFOAM 14 loaded, as in the Wigley guide. It uses one core and takes a couple of minutes.
 
 ```sh
 ./Allrun
