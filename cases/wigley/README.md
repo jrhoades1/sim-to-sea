@@ -107,13 +107,35 @@ This is from a trial run on a cloud machine on 2026-12-24, using the files here.
 
 The wave pattern has the V shape and the cross waves a real hull makes, and the run settled (drift under 1%). But the drag is clearly too low.
 
-Likely reasons, not yet tested apart from the first:
+The settings were not adjusted to hit the tank number.
 
-- **Coarse cells along the hull.** Friction is set in a thin layer of water. Going from 3 to 5 layers of thin cells raised friction by 3%, so the mesh matters here, and a finer one is the next thing to try. Changing the turbulence of the incoming water made no difference.
-- **The hull is held still,** while the tank model could sink and tilt.
-- **Coarse cells at the water surface,** which flatten the waves.
+## Does a finer mesh help?
 
-The settings were not adjusted to hit the tank number. What to do about the gap is the next step, and a finer mesh will show how much of it is just coarseness.
+The obvious suspect was the coarse mesh, so the same case was run on three meshes, each with cells 1.5 times smaller than the last. The thin layers along the hull kept the same thickness.
+
+| Mesh | Cells | Friction | Pressure | Total Ct | Against tank |
+| --- | --- | --- | --- | --- | --- |
+| Coarser | 94,000 | 2.30 | 1.84 | 4.14 | -21% |
+| First run (files here) | 300,000 | 2.62 | 1.75 | 4.37 | -16% |
+| Finer | 1,034,000 | 2.74 | 1.62 | 4.37 | -16% |
+| Tank | | 3.20 by formula | 2.02, total minus formula | 5.22 | |
+
+**A finer mesh did not close the gap.** The total barely moved between the last two, but only because friction went up while pressure went down by about the same amount. So neither part has fully stopped changing with the mesh, and the matching totals are partly luck.
+
+What is left to explain the gap:
+
+- **The hull is held still.** The tank model could sink and tilt, which usually adds drag. A different method that also held this hull still got 1.66 to 1.80 for the wave part at this speed (the Peri paper below), close to the pressure part here. That points to movement as a cause of the pressure gap. Letting the hull move is the next thing to try.
+- **How friction at the hull surface is modelled.** Friction is still 14% below the formula on the finest mesh. The thin layers next to the hull were not refined in this test. Going from 3 to 5 layers earlier raised friction by 3%, and changing the turbulence of the incoming water made no difference.
+
+To repeat this, change the cell counts in `system/blockMeshDict`. The five blocks, in order, use:
+
+| Mesh | Cells along and across, all blocks | Cells tall, block by block |
+| --- | --- | --- |
+| Coarser | 16 x 6 | 13, 13, 11, 7, 7 |
+| First run | 24 x 9 | 20, 20, 16, 10, 10 |
+| Finer | 36 x 14 | 30, 30, 24, 15, 15 |
+
+The finer run started from the first run's settled water to save time. Its numbers are averages over steps 907 to 1306, with a drift of 0.2%. Even so it took over an hour on 4 cores. The other two are averages over steps 1001 to 2000.
 
 ## What each file does
 
