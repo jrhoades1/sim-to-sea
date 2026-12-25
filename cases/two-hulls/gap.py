@@ -3,7 +3,7 @@
 
 Give it the drag of each hull at its speeds, from results.py:
 
-    python3 gap.py --pull 16 --a 0.85:14.4 0.90:18.3 --b 0.75:15.0 0.78:16.5
+    python3 gap.py --pull 16 --a 0.8:12 0.9:18 --b 0.7:13 0.8:19
 
 Drag grows roughly as a power of speed, so it joins neighbouring points with
 drag = c * speed^n and reads off the speed where drag equals the pull.
