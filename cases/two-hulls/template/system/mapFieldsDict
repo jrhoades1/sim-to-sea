@@ -1,0 +1,12 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      mapFieldsDict;
+}
+
+// Used when a run starts from the water of an earlier one. Only the inside of the box
+// is copied. The edges keep their own settings, so the new speed is not overwritten.
+patchMap        ();
+cuttingPatches  ();
