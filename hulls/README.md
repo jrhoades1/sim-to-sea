@@ -25,7 +25,7 @@ Both use the [Wigley formula](../cases/wigley/README.md), the shape already chec
 
 ## Quick estimate
 
-This is a rough estimate used to choose the hulls. **It is not the prediction.** That will come from OpenFOAM and be posted before any test.
+This is a rough estimate used to choose the hulls. **It is not the prediction.** That came later from OpenFOAM: see [the prediction](../cases/two-hulls/PREDICTION.md).
 
 It adds friction from a flat-plate formula to wave drag from Michell's thin-ship formula of 1898, then finds the speed where drag equals the pull. "gf" is grams-force, the pull of that many grams hanging from the line.
 

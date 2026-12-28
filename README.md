@@ -61,4 +61,4 @@ No printer nearby? Carve the hulls from foam insulation board, using paper templ
 | Test | Hulls compared | Predicted winner | Predicted gap (%) | Measured winner | Measured gap (%) | Pass? | Write-up |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0. Wigley check | Wigley vs published data | — | — | — | — | No pass mark was set | Simulated drag is 12% below the tank. [Details](cases/wigley/README.md) |
-| 1. First ranking | Hull A vs Hull B |  |  |  |  |  |  |
+| 1. First ranking | [Hull A vs Hull B](hulls/README.md) | A | 15% (12% to 19%) |  |  |  | [Prediction](cases/two-hulls/PREDICTION.md) |

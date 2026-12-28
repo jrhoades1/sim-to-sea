@@ -26,6 +26,8 @@ The pull and the plan were fixed before the first run, so they can't be picked t
 
 ## What happened, 2026-12-24
 
+The prediction drawn from this is in [PREDICTION.md](PREDICTION.md).
+
 **Hull A came out about 15% faster under a 16 gf pull: 0.87 m/s against 0.76 m/s.** That matches the quick estimate, which used completely different maths for the waves.
 
 | | Expected | Result |

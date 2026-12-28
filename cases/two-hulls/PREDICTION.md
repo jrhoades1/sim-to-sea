@@ -1,6 +1,6 @@
 # Prediction: hull A will be about 15% faster
 
-DRAFT. Not posted. To be posted before either hull touches water.
+Posted 2026-12-28, before either hull has been printed or touched water.
 
 Two small hulls, same weight, same depth. [Hull A](../../hulls/README.md) is 50 cm long and 8 cm wide. Hull B is 40 cm long and 10 cm wide. Both are towed by a steady pull of 16 grams of force.
 
