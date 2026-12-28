@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+// Same speed as the Wigley hull.
+dimensions      [velocity];
+internalField   uniform (1.979 0 0);
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    inlet   { type fixedValue; value $internalField; }
+    outlet  { type zeroGradient; }
+    plate   { type noSlip; }
+}

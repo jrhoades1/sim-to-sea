@@ -1,0 +1,12 @@
+# Wigley hull, 4 m model, Ship Research Institute (Tokyo). Ct = total drag coefficient x 1000.
+# Tests: Kajitani et al., 17th ITTC Resistance Committee, 1983 (DTIC ADP003037).
+# Values as reprinted in Peri, "SIREN", arXiv:2610.14027, Table 5. Not yet checked against the 1983 original.
+froude,ct_x1000
+0.211,3.720
+0.250,3.940
+0.267,4.150
+0.289,4.730
+0.316,5.220
+0.354,5.180
+0.408,6.350
+0.450,6.710

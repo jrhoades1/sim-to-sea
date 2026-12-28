@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+// Same wall function as the Wigley hull.
+dimensions      [turbulentViscosity];
+internalField   uniform 1e-04;
+boundaryField
+{
+    #includeEtc "caseDicts/setConstraintTypes"
+    inlet   { type calculated; value $internalField; }
+    outlet  { type calculated; value $internalField; }
+    plate   { type nutkWallFunction; value $internalField; }
+}

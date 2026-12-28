@@ -1,0 +1,41 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+// Extra viscosity from turbulence. At the hull a "wall function" fills in the
+// thin layer next to the surface that this mesh is too coarse to resolve.
+dimensions      [turbulentViscosity];
+
+internalField   uniform 1e-04;
+
+boundaryField
+{
+    //- Set patchGroups for constraint patches
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    inlet
+    {
+        type            fixedValue;
+        value           $internalField;
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    atmosphere
+    {
+        type            zeroGradient;
+    }
+
+    hull
+    {
+        type            nutkWallFunction;    // smooth hull
+        value           $internalField;
+    }
+}
