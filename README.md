@@ -12,17 +12,19 @@ Everything here is built in public, with coding agents, and every prediction is 
 
 ## Experiment 1: can simulation rank two hulls correctly?
 
-The question: given two small library-printed hulls, does an OpenFOAM simulation correctly predict which one needs less force to move at the same speed?
+The question: given two small library-printed hulls, does an OpenFOAM simulation correctly predict which one moves faster under the same pull?
 
 Ranking comes before exact numbers. A design tool that picks the better of two hulls is already useful. Matching absolute drag at model scale is a later and much harder step.
 
 **Pass:** the simulation picks the right hull, and the predicted gap between them is within 25% of the measured gap. **Fail:** wrong pick, or a gap off by more than that. Either result gets published.
 
+**The gap** is how much faster the quicker hull goes, as a percentage of the slower hull's speed: (faster − slower) ÷ slower × 100. The measured gap uses each hull's average speed over all its runs. If the measured gap is 10%, a pass is a predicted gap between 7.5% and 12.5%.
+
 ## Protocol
 
-1. **Predict.** Run the simulation and write down the expected result, with its uncertainty.
+1. **Predict.** Simulate each hull at a few speeds to get its drag at each one, then find the speed where drag equals the pull of the tow line. Write down both speeds and the gap, with their uncertainty.
 2. **Publish.** Post the prediction, the hull files and the simulation setup before touching water.
-3. **Test.** Tow each model at least five times under the same conditions, and record water temperature and depth.
+3. **Test.** Tow each model at least five times under the same conditions, and record the pull, water temperature and depth. Time only the steady part of the run, after the hull stops speeding up. To check, time two equal stretches back to back: the times should match.
 4. **Compare.** Log predicted against measured in the scorecard, then write up why they differ.
 
 The gap between prediction and measurement is the main result. It's the eval that tells you whether the simulation can be trusted.
@@ -35,7 +37,7 @@ There are no deadlines. Milestones happen in order, at a pace that leaves room f
 2. Wigley hull simulated and checked against its published towing-tank data.
 3. Two hull shapes defined in code, differing in one way, such as length-to-beam ratio.
 4. Prediction posted: which hull wins, and by how much.
-5. Models printed at the library and tested with a gravity tow rig: a falling weight pulls each hull with the same force, and a phone camera times it over a marked distance.
+5. Models printed at the library and tested with a gravity tow rig: a falling weight pulls each hull with the same force, and a phone camera times it over a marked distance once its speed is steady.
 6. Result scored and written up, especially where the simulation and the water disagree.
 
 ## Building the models
@@ -62,3 +64,5 @@ No printer nearby? Carve the hulls from foam insulation board, using paper templ
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0. Wigley check | Wigley vs published data | — |  | — |  |  |  |
 | 1. First ranking | Hull A vs Hull B |  |  |  |  |  |  |
+
+For test 1, the gap is the speed gap defined under Experiment 1. For test 0, it's how far the simulated drag is from the published drag at the same speed.
