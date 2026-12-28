@@ -55,7 +55,7 @@ You need Python 3 and nothing else. From the `sim-to-sea` folder:
 python3 hulls/make_pair.py
 ```
 
-This writes `hull_A.stl` and `hull_B.stl`, the surfaces for the simulation, in metres. They are solid shapes. Print files, with thin walls, sections and room for ballast, come later from the same code.
+This writes `hull_A.stl` and `hull_B.stl`, the surfaces for the simulation, in metres. They are solid shapes. For the print files, with thin walls and room for ballast, see [print](print/README.md). The [tow test plan](../tests/tow/README.md) says how the hulls will be raced.
 
 It also prints the highest safe balance point for each hull. Hull A tips over if its balance point is more than 3.7 cm above the keel, so ballast must go low.
 
